@@ -1,0 +1,60 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-paper text-ink font-body antialiased;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display;
+  }
+  :focus-visible {
+    outline: 2px solid #E3A438;
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* Route-tag: dabbawala-style stamped code, used as the site's signature marker */
+  .route-tag {
+    @apply inline-flex items-center justify-center font-mono text-[10px] tracking-widest uppercase
+           border border-ink/30 rounded-full px-2 py-0.5 text-ink/70;
+  }
+
+  .btn-primary {
+    @apply bg-chili text-paper font-body font-semibold px-5 py-2.5 rounded-full
+           hover:bg-chili/90 active:scale-[0.98] transition disabled:opacity-50 disabled:pointer-events-none;
+  }
+
+  .btn-secondary {
+    @apply bg-ink text-paper font-body font-semibold px-5 py-2.5 rounded-full
+           hover:bg-ink/90 active:scale-[0.98] transition disabled:opacity-50 disabled:pointer-events-none;
+  }
+
+  .btn-ghost {
+    @apply border border-ink/20 text-ink font-body font-medium px-5 py-2.5 rounded-full
+           hover:border-ink/50 transition;
+  }
+
+  .card {
+    @apply bg-white/60 border border-ink/10 rounded-2xl overflow-hidden;
+  }
+
+  .input {
+    @apply w-full border border-ink/20 rounded-xl px-4 py-2.5 bg-paper
+           focus:border-turmeric focus:outline-none transition;
+  }
+
+  /* Perforated ticket edge for receipts / order summaries */
+  .ticket-edge {
+    background-image: radial-gradient(circle at 0 50%, transparent 8px, #F7F2E7 8.5px),
+      radial-gradient(circle at 100% 50%, transparent 8px, #F7F2E7 8.5px);
+    background-position: left, right;
+    background-size: 50% 100%;
+    background-repeat: no-repeat;
+  }
+}
